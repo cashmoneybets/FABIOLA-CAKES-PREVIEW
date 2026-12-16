@@ -1,0 +1,196 @@
+/* Fabiola Cakes — remix hero éditorial : type géant, coins parallaxe, TravelingCake, chocolat fondu */
+
+.rb-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 110px clamp(16px, 5vw, 60px) 0;
+  background:
+    radial-gradient(60% 50% at 50% 22%, rgba(255, 252, 245, 0.9), transparent 70%),
+    linear-gradient(180deg, #f8f1e4, #f2e7d3 70%, #ecdcc4);
+  overflow: hidden;
+}
+
+.rb-hero-type {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: clamp(64px, 15vw, 210px);
+  line-height: 0.86;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #2a1a10;
+  mix-blend-mode: multiply;
+  user-select: none;
+  animation: rb-type-in 1.6s var(--rb-expo) both;
+}
+
+.rb-hero-type span { display: block; }
+
+.rb-hero-type span:last-child {
+  font-style: italic;
+  font-weight: 400;
+  color: #7a5a22;
+  margin-top: -0.04em;
+}
+
+@keyframes rb-type-in {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rb-travel-anchor {
+  position: relative;
+  z-index: 3;
+  width: clamp(220px, 30vw, 380px);
+  margin: calc(-0.5 * clamp(64px, 15vw, 210px)) auto 0;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 40px 80px -30px rgba(42, 26, 16, 0.45);
+  animation: rb-cake-in 1.4s var(--rb-expo) 0.25s both;
+}
+
+.rb-travel-anchor img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@keyframes rb-cake-in {
+  from { opacity: 0; transform: translateY(60px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.rb-hero-core { position: relative; z-index: 4; margin-top: 30px; padding-bottom: clamp(120px, 16vw, 200px); }
+
+.rb-hero .rb-eyebrow { justify-content: center; color: #a8801a; margin-bottom: 14px; }
+.rb-hero .rb-eyebrow::before { background: #a8801a; }
+
+.rb-hero .rb-sub { margin: 0 auto; color: rgba(42, 26, 16, 0.62); }
+
+.rb-hero .rb-ctas { justify-content: center; }
+
+.rb-hero .rb-btn-ghost { color: #2a1a10; border-color: rgba(42, 26, 16, 0.32); }
+.rb-hero .rb-btn-ghost:hover { border-color: rgba(42, 26, 16, 0.65); }
+
+.rb-hero .rb-scrollhint {
+  position: absolute;
+  left: 50%;
+  right: auto;
+  bottom: calc(clamp(60px, 10vw, 130px) + 14px);
+  transform: translateX(-50%);
+  color: rgba(42, 26, 16, 0.45);
+  z-index: 6;
+}
+
+/* Gâteaux aux coins — parallaxe à vitesses différentes */
+.rb-corner {
+  position: absolute;
+  z-index: 2;
+  width: clamp(90px, 12vw, 170px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(42, 26, 16, 0.18);
+  box-shadow: 0 24px 50px -22px rgba(42, 26, 16, 0.5);
+  will-change: transform;
+  animation: rb-corner-in 1.2s var(--rb-expo) both;
+}
+
+.rb-corner img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+@keyframes rb-corner-in {
+  from { opacity: 0; scale: 0.85; }
+  to { opacity: 1; scale: 1; }
+}
+
+.rb-c-tl { top: 9%; left: 4%; animation-delay: 0.5s; }
+.rb-c-tr { top: 13%; right: 4%; animation-delay: 0.65s; }
+.rb-c-bl { bottom: 24%; left: 6%; animation-delay: 0.8s; }
+.rb-c-br { bottom: 30%; right: 6%; animation-delay: 0.95s; }
+
+/* Pépites de chocolat qui tombent */
+.rb-chips { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+.rb-chips i {
+  position: absolute;
+  top: -4vh;
+  width: 9px;
+  height: 6px;
+  border-radius: 40% 60% 55% 45%;
+  background: #3a2312;
+  opacity: 0;
+  animation: rb-chip-fall linear infinite;
+}
+
+.rb-chips i:nth-child(1) { left: 12%; animation-duration: 9s; animation-delay: 1s; }
+.rb-chips i:nth-child(2) { left: 28%; animation-duration: 12s; animation-delay: 4s; }
+.rb-chips i:nth-child(3) { left: 45%; animation-duration: 10s; animation-delay: 2.5s; }
+.rb-chips i:nth-child(4) { left: 63%; animation-duration: 13s; animation-delay: 6s; }
+.rb-chips i:nth-child(5) { left: 78%; animation-duration: 11s; animation-delay: 3.5s; }
+.rb-chips i:nth-child(6) { left: 90%; animation-duration: 9.5s; animation-delay: 7.5s; }
+
+@keyframes rb-chip-fall {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+  8% { opacity: 0.45; }
+  85% { opacity: 0.35; }
+  100% { opacity: 0; transform: translateY(108vh) rotate(340deg); }
+}
+
+/* Transition chocolat fondu */
+.rb-melt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 5;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.rb-melt svg { width: 100%; height: clamp(56px, 9vw, 120px); display: block; }
+
+.rb-melt .melt-sheen {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.35);
+  stroke-width: 1.5;
+}
+
+/* TravelingCake — clone fixe piloté par le scroll */
+.rb-travel-fly {
+  position: fixed;
+  z-index: 70;
+  border-radius: 26px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 50px 100px -30px rgba(11, 11, 13, 0.85);
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+  pointer-events: none;
+  opacity: 0;
+  will-change: top, left, width, opacity;
+}
+
+/* Ancre d'arrivée dans la section saveurs */
+.rb-travel-b {
+  width: clamp(160px, 22vw, 240px);
+  height: 12px;
+  margin: 0 auto;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .rb-c-bl, .rb-c-br { display: none; }
+  .rb-c-tl { top: 7%; left: 3%; }
+  .rb-c-tr { top: 10%; right: 3%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-hero-type, .rb-travel-anchor, .rb-corner { animation: none; }
+  .rb-chips i { animation: none; opacity: 0; }
+}

@@ -23,6 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=9">
   <link rel="stylesheet" href="css/rise.css?v=1">
+  <link rel="stylesheet" href="css/remix.css?v=1">
   <script>
   history.scrollRestoration = 'manual';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -45,21 +46,36 @@
   </nav>
 
   <header class="rb-hero" id="accueil">
-    <div class="rb-hero-copy">
+    <h1 class="rb-hero-type"><span>FABIOLA</span><span>Cakes</span></h1>
+    <figure class="rb-corner rb-c-tl" data-rate="-0.55" aria-hidden="true"><img src="images/gallery/photo-01.jpg" alt="" loading="lazy"></figure>
+    <figure class="rb-corner rb-c-tr" data-rate="-0.85" aria-hidden="true"><img src="images/gallery/photo-07.jpg" alt="" loading="lazy"></figure>
+    <figure class="rb-corner rb-c-bl" data-rate="0.35" aria-hidden="true"><img src="images/gallery/photo-12.jpg" alt="" loading="lazy"></figure>
+    <figure class="rb-corner rb-c-br" data-rate="1.4" aria-hidden="true"><img src="images/gallery/photo-18.jpg" alt="" loading="lazy"></figure>
+    <div class="rb-chips" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <figure class="rb-travel-anchor" id="rb-travel-a">
+      <img id="rb-travel-img" src="images/gallery/photo-04.jpg" alt="Layer cake signature Fabiola Cakes" fetchpriority="high">
+    </figure>
+    <div class="rb-hero-core">
       <p class="rb-eyebrow" data-i18n="hero.over">Préparation de gâteaux</p>
-      <h1>Fabiola <em>Cakes</em></h1>
       <p class="rb-sub" data-i18n="hero.sub">Layer cakes sur mesure, façonnés avec amour à Luxembourg</p>
       <div class="rb-ctas">
         <a href="#configurateur" class="rb-btn rb-btn-primary" data-i18n="hero.cta1">Composer mon gâteau <span aria-hidden="true">→</span></a>
         <a href="#creations" class="rb-btn rb-btn-ghost" data-i18n="hero.cta2">Voir les créations</a>
       </div>
     </div>
-    <figure class="rb-media">
-      <img src="images/gallery/photo-04.jpg" alt="Layer cake signature Fabiola Cakes" fetchpriority="high">
-      <figcaption>100 % sur mesure · Luxembourg</figcaption>
-    </figure>
-    <div class="rb-drip" aria-hidden="true">
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#f6eee0" opacity="0.07" d="M0 0h1440v14c-60 22-120-12-180 6s-120 40-180 18-120-34-180-14-120 44-180 24S600 14 540 30s-120 46-180 26S240 8 180 26 60 58 0 40z"/></svg>
+    <p class="rb-scrollhint" data-i18n="an.scroll">Fais défiler ↓</p>
+    <div class="rb-melt" aria-hidden="true">
+      <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+        <path fill="#2b160b" d="M0 0 H1440 V26 C1425.0 47 1395.0 47 1380.0 26 C1365.0 97 1335.0 97 1320.0 26 C1305.0 65 1275.0 65 1260.0 26 C1245.0 127 1215.0 127 1200.0 26 C1185.0 56 1155.0 56 1140.0 26 C1125.0 106 1095.0 106 1080.0 26 C1065.0 42 1035.0 42 1020.0 26 C1005.0 118 975.0 118 960.0 26 C945.0 72 915.0 72 900.0 26 C885.0 93 855.0 93 840.0 26 C825.0 51 795.0 51 780.0 26 C765.0 130 735.0 130 720.0 26 C705.0 60 675.0 60 660.0 26 C645.0 102 615.0 102 600.0 26 C585.0 44 555.0 44 540.0 26 C525.0 111 495.0 111 480.0 26 C465.0 67 435.0 67 420.0 26 C405.0 88 375.0 88 360.0 26 C345.0 54 315.0 54 300.0 26 C285.0 123 255.0 123 240.0 26 C225.0 49 195.0 49 180.0 26 C165.0 95 135.0 95 120.0 26 C105.0 63 75.0 63 60.0 26 C45.0 116 15.0 116 0.0 26 L0 26 Z"/>
+        <path class="melt-sheen" d="M0 18 H1440" opacity="0.5"/>
+      </svg>
     </div>
   </header>
 
@@ -80,6 +96,7 @@
   </section>
 
   <section class="rb-sheet" id="saveurs">
+    <div id="rb-travel-b" aria-hidden="true"></div>
     <div class="rb-shead">
       <p class="section-kicker" data-i18n="flavours.kicker">Saveurs</p>
       <h2 data-i18n="flavours.title">Les <em>saveurs</em></h2>
@@ -387,6 +404,7 @@
   <script src="js/i18n.js?v=4"></script>
   <script src="js/app.js?v=5"></script>
   <script src="js/cake3d.js?v=1" defer></script>
+  <script src="js/remix.js?v=1" defer></script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
