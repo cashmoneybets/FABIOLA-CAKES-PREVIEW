@@ -44,7 +44,7 @@
   function initGallery() {
     const grid = $('#gallery-grid');
     grid.innerHTML = PHOTOS.map((thumb, i) => `
-      <div class="gallery-item reveal" data-tilt="6" data-i="${i}" role="button" tabindex="0" aria-label="Photo ${i + 1}">
+      <div class="gallery-item reveal" data-i="${i}" role="button" tabindex="0" aria-label="Photo ${i + 1}">
         <img src="${thumb}" alt="Gâteau ${i + 1}" loading="lazy" decoding="async">
       </div>
     `).join('');
