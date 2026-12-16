@@ -141,7 +141,11 @@ const I18N = {
     'contact.whatsapp': 'WhatsApp',
     'contact.where': 'Où ?',
     'contact.city': 'Luxembourg',
-    'footer.tag': 'Préparation de gâteaux · Luxembourg'
+    'footer.tag': 'Préparation de gâteaux · Luxembourg',
+    'loader.text': 'Chargement…',
+    'hero.tagline': "L'art du gâteau sur mesure",
+    'hero.discover': 'Découvrir nos créations',
+    'gallery.count': '55 photos',
   },
   en: {
     'hero.over': 'Cake designer',
@@ -285,7 +289,11 @@ const I18N = {
     'contact.whatsapp': 'WhatsApp',
     'contact.where': 'Where?',
     'contact.city': 'Luxembourg',
-    'footer.tag': 'Cake designer · Luxembourg'
+    'footer.tag': 'Cake designer · Luxembourg',
+    'loader.text': 'Loading…',
+    'hero.tagline': 'The art of the custom cake',
+    'hero.discover': 'Discover our creations',
+    'gallery.count': '55 photos',
   },
   de: {
     'hero.over': 'Tortenatelier',
@@ -429,7 +437,11 @@ const I18N = {
     'contact.whatsapp': 'WhatsApp',
     'contact.where': 'Wo?',
     'contact.city': 'Luxemburg',
-    'footer.tag': 'Tortenatelier · Luxemburg'
+    'footer.tag': 'Tortenatelier · Luxemburg',
+    'loader.text': 'Wird geladen…',
+    'hero.tagline': 'Die Kunst des maßgeschneiderten Kuchens',
+    'hero.discover': 'Unsere Kreationen entdecken',
+    'gallery.count': '55 Fotos',
   },
   lb: {
     'hero.over': 'Kuchendesign',
@@ -573,6 +585,10 @@ const I18N = {
     'contact.whatsapp': 'WhatsApp',
     'contact.where': 'Wou?',
     'contact.city': 'Lëtzebuerg',
-    'footer.tag': 'Kuchendesign · Lëtzebuerg'
+    'footer.tag': 'Kuchendesign · Lëtzebuerg',
+    'loader.text': 'Lued…',
+    'hero.tagline': 'D’Konscht vum personaliséierte Kuch',
+    'hero.discover': 'Eis Kreatiounen entdecken',
+    'gallery.count': '55 Fotoen',
   }
 };

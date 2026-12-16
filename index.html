@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/lux2.css?v=1">
   <script>
   history.scrollRestoration = 'manual';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -29,6 +30,20 @@
   </script>
 </head>
 <body>
+
+  <div class="lux-loader" aria-hidden="true">
+    <div class="lux-loader-name">Fabiola <em>Cakes</em></div>
+    <div class="lux-loader-bar"><i></i></div>
+    <div class="lux-loader-status" data-i18n="loader.text">Chargement…</div>
+  </div>
+
+  <nav class="lux-topbar" aria-label="Navigation">
+    <a href="galerie.html" data-i18n="gallery.title">Mes créations</a>
+    <span class="lux-dot lux-hide-m" aria-hidden="true"></span>
+    <a class="lux-hide-m" href="#tarifs" data-i18n="price.kicker">Tarifs</a>
+    <span class="lux-dot" aria-hidden="true"></span>
+    <a href="#configurateur" data-i18n="config.kicker">Commander</a>
+  </nav>
 
   <div class="lang-switch" role="group" aria-label="Language">
     <button class="lang-btn" data-lang="fr" type="button">FR</button>
@@ -51,11 +66,12 @@
         </svg>
       </div>
       <p class="hero-over" data-i18n="hero.over">Préparation de gâteaux</p>
+      <p class="hero-tagline" data-i18n="hero.tagline">L'art du gâteau sur mesure</p>
       <h1 class="hero-title">Fabiola <span>Lleshi</span></h1>
       <p class="hero-sub" data-i18n="hero.sub">Layer cakes sur mesure, façonnés avec amour à Luxembourg</p>
       <div class="hero-ctas">
-        <a href="#configurateur" class="btn btn-gold" data-i18n="hero.cta1">Composer mon gâteau</a>
-        <a href="galerie.html" class="btn btn-ghost" data-i18n="hero.cta2">Voir les créations</a>
+        <a href="#configurateur" class="btn btn-gold" data-i18n="config.kicker">Commander <span class="lux-arrow">→</span></a>
+        <a href="galerie.html" class="btn btn-ghost" data-i18n="hero.discover">Découvrir nos créations <span class="lux-arrow">→</span></a>
       </div>
       <div class="hero-badges">
         <span data-i18n="hero.badge1">🎂 100 % sur mesure</span>
@@ -69,6 +85,16 @@
   </header>
 
   <main>
+    <section class="section" id="creations" style="padding-top: 30px">
+      <div class="section-head reveal" data-lux>
+        <p class="section-kicker" data-i18n="gallery.kicker">Galerie</p>
+        <h2 data-i18n="gallery.title">Mes créations</h2>
+        <p class="section-desc" data-i18n="gallery.desc">Chaque gâteau est unique. Touchez une photo pour la découvrir, puis composez le vôtre.</p>
+      </div>
+      <div class="lux-rail-wrap">
+        <div class="lux-rail" id="lux-rail" aria-label="Créations"></div>
+      </div>
+    </section>
     <section class="section section-alt" id="process">
       <div class="section-head reveal">
         <p class="section-kicker" data-i18n="process.kicker">Savoir-faire</p>
@@ -352,6 +378,9 @@
   <script src="js/data.js?v=4"></script>
   <script src="js/i18n.js?v=4"></script>
   <script src="js/app.js?v=5"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/motion2.js?v=1" defer></script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
