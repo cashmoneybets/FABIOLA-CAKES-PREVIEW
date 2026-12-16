@@ -1,5 +1,14 @@
 const I18N = {
   fr: {
+  'an.studio': 'Le studio',
+  'an.signature': 'Ta signature',
+  'an.title': 'Le gâteau, couche par couche',
+  'an.sub': "Faites défiler : chaque couche prend forme sous vos yeux, de la génoise à la signature finale.",
+  'an.scroll': 'Fais défiler ↓',
+  'flavours.kicker': 'Saveurs',
+  'flavours.title': 'Les saveurs',
+  'flavours.desc': "Chaque gâteau commence par un choix : la base qui donnera le ton à toute votre création.",
+  'creations.all': 'Toute la galerie →',
     'build.t1': 'La génoise',
     'build.t2': 'La garniture',
     'build.t3': 'Le montage',
@@ -151,6 +160,15 @@ const I18N = {
     'footer.tag': 'Préparation de gâteaux · Luxembourg'
   },
   en: {
+  'an.studio': 'The studio',
+  'an.signature': 'Your signature',
+  'an.title': 'The cake, layer by layer',
+  'an.sub': 'Keep scrolling: each layer takes shape before your eyes, from the sponge to the final signature.',
+  'an.scroll': 'Scroll ↓',
+  'flavours.kicker': 'Flavours',
+  'flavours.title': 'The flavours',
+  'flavours.desc': 'Every cake starts with a choice: the base that sets the tone for your whole creation.',
+  'creations.all': 'The full gallery →',
     'build.t1': 'The sponge',
     'build.t2': 'The filling',
     'build.t3': 'The stacking',
@@ -302,6 +320,15 @@ const I18N = {
     'footer.tag': 'Cake designer · Luxembourg'
   },
   de: {
+  'an.studio': 'Das Studio',
+  'an.signature': 'Deine Signatur',
+  'an.title': 'Der Kuchen, Schicht für Schicht',
+  'an.sub': 'Weiter scrollen: Jede Schicht entsteht vor deinen Augen, vom Boden bis zur finalen Signatur.',
+  'an.scroll': 'Scrollen ↓',
+  'flavours.kicker': 'Geschmacksrichtungen',
+  'flavours.title': 'Die Geschmacksrichtungen',
+  'flavours.desc': 'Jeder Kuchen beginnt mit einer Wahl: der Boden, der den Ton deiner gesamten Kreation setzt.',
+  'creations.all': 'Die ganze Galerie →',
     'build.t1': 'Der Biskuit',
     'build.t2': 'Die Füllung',
     'build.t3': 'Das Schichten',
@@ -453,6 +480,15 @@ const I18N = {
     'footer.tag': 'Tortenatelier · Luxemburg'
   },
   lb: {
+  'an.studio': 'De Studio',
+  'an.signature': 'Däin Signatur',
+  'an.title': 'De Kuch, Schicht fir Schicht',
+  'an.sub': 'Weider scrollen: All Schicht entsteet virueng Aen, vum Buedem bis zur finaler Signatur.',
+  'an.scroll': 'Scrollen ↓',
+  'flavours.kicker': 'Saveuren',
+  'flavours.title': 'Dé Saveuren',
+  'flavours.desc': 'All Kuch fänkt mat enger Wiel un: de Buedem, deen den Toun fir deng ganz Kreatioun gëtt.',
+  'creations.all': 'Dé ganz Galerie →',
     'build.t1': 'De Biskuit',
     'build.t2': 'Die Füllung',
     'build.t3': 'Schichten',
