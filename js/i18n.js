@@ -1,5 +1,6 @@
 const I18N = {
   fr: {
+  'cinema.phrase': 'L’art du gâteau sur mesure',
   'nav.featured': 'Créations',
   'nav.menu': 'Menu',
   'nav.reviews': 'Avis',
@@ -197,6 +198,7 @@ const I18N = {
     'footer.tag': 'Préparation de gâteaux · Luxembourg'
   },
   en: {
+  'cinema.phrase': 'The art of the bespoke cake',
   'nav.featured': 'Creations',
   'nav.menu': 'Menu',
   'nav.reviews': 'Reviews',
@@ -394,6 +396,7 @@ const I18N = {
     'footer.tag': 'Cake designer · Luxembourg'
   },
   de: {
+  'cinema.phrase': 'Die Kunst der individuellen Torte',
   'nav.featured': 'Kreationen',
   'nav.menu': 'Menü',
   'nav.reviews': 'Bewertungen',
@@ -591,6 +594,7 @@ const I18N = {
     'footer.tag': 'Tortenatelier · Luxemburg'
   },
   lb: {
+  'cinema.phrase': 'D’Konscht vum individuelle Kuch',
   'nav.featured': 'Kreatiounen',
   'nav.menu': 'Menü',
   'nav.reviews': 'Bewertungen',

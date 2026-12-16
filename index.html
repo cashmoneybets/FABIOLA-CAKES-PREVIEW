@@ -23,6 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=9">
   <link rel="stylesheet" href="css/venom.css?v=1">
+  <link rel="stylesheet" href="css/cinema.css?v=1">
   <script>
   history.scrollRestoration = 'manual';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -57,31 +58,25 @@
     <a href="#configurateur" data-i18n="nav.order">Commander</a>
   </div>
 
-  <section class="vn-hero" id="accueil" data-scope="hero">
-    <h1 class="vn-type" data-a='{"y":[[0,0],[1,90]],"o":[[0,1],[0.7,0.15]]}'><span>FABIOLA</span><span>Cakes</span></h1>
-    <figure class="vn-corner vn-c-tl" data-a='{"y":[[0,0],[1,-140]]}' aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/venom76568/cake-3d-website@main/public/images/red_velvet_layer_cake.webp" alt="" loading="lazy"></figure>
-    <figure class="vn-corner vn-c-tr" data-a='{"y":[[0,0],[1,-220]]}' aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/venom76568/cake-3d-website@main/public/images/lemon_meringue_cake.webp" alt="" loading="lazy"></figure>
-    <figure class="vn-corner vn-c-bl" data-a='{"y":[[0,0],[1,90]]}' aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/venom76568/cake-3d-website@main/public/images/carrot_cake_with_spices.webp" alt="" loading="lazy"></figure>
-    <figure class="vn-corner vn-c-br" data-a='{"y":[[0,0],[1,300]]}' aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/venom76568/cake-3d-website@main/public/images/coffee_walnut_cake.webp" alt="" loading="lazy"></figure>
-    <figure class="vn-top vn-t1" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/venom76568/cake-3d-website@main/public/images/chocolate_curl.webp" alt="" loading="lazy"></figure>
-    <figure class="vn-top vn-t2" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/venom76568/cake-3d-website@main/public/images/strawberry.webp" alt="" loading="lazy"></figure>
-    <figure class="vn-travel-a" id="rb-travel-a" data-a='{"y":[[0,0],[1,60]]}'>
-      <img id="rb-travel-img" src="https://cdn.jsdelivr.net/gh/venom76568/cake-3d-website@main/public/images/pastel_sprinkles_cake.webp" alt="Layer cake signature Fabiola Cakes" fetchpriority="high">
-    </figure>
-    <div class="vn-hero-foot">
-      <p class="rb-eyebrow" data-i18n="hero.over">Préparation de gâteaux</p>
-      <p class="rb-sub" data-i18n="hero.sub">Layer cakes sur mesure, façonnés avec amour à Luxembourg</p>
-      <div class="rb-ctas">
-        <a href="#configurateur" class="vn-btn vn-btn-primary" data-i18n="hero.cta1">Composer mon gâteau <span aria-hidden="true">→</span></a>
-        <a href="#featured" class="vn-btn vn-btn-ghost" data-i18n="hero.cta2">Voir les créations</a>
+  <section class="cinema" id="accueil" aria-label="Fabiola Cakes — gâteaux sur mesure à Luxembourg">
+    <div class="cinema-sticky">
+      <div class="cin-bg" aria-hidden="true"></div>
+      <div class="cin-veil" aria-hidden="true"></div>
+      <div class="cin-light" aria-hidden="true"></div>
+      <div class="cin-light2" aria-hidden="true"></div>
+      <canvas class="cin-stars" aria-hidden="true"></canvas>
+      <h1 class="cin-title"><span>FABIOLA</span><span>Cakes</span></h1>
+      <div class="cin-cake-wrap">
+        <div class="cin-cake"><img src="images/gallery/photo-04.jpg" alt="Layer cake signature Fabiola Cakes" fetchpriority="high"></div>
+        <div class="cin-shadow" aria-hidden="true"></div>
       </div>
-    </div>
-    <p class="vn-scroll" data-i18n="an.scroll" data-a='{"o":[[0,1],[0.3,0]]}'>Fais défiler ↓</p>
-    <div class="vn-melt" aria-hidden="true">
-      <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
-        <path fill="#3d1a00" d="M0 0 H1440 V26 C1425.0 47 1395.0 47 1380.0 26 C1365.0 97 1335.0 97 1320.0 26 C1305.0 65 1275.0 65 1260.0 26 C1245.0 127 1215.0 127 1200.0 26 C1185.0 56 1155.0 56 1140.0 26 C1125.0 106 1095.0 106 1080.0 26 C1065.0 42 1035.0 42 1020.0 26 C1005.0 118 975.0 118 960.0 26 C945.0 72 915.0 72 900.0 26 C885.0 93 855.0 93 840.0 26 C825.0 51 795.0 51 780.0 26 C765.0 130 735.0 130 720.0 26 C705.0 60 675.0 60 660.0 26 C645.0 102 615.0 102 600.0 26 C585.0 44 555.0 44 540.0 26 C525.0 111 495.0 111 480.0 26 C465.0 67 435.0 67 420.0 26 C405.0 88 375.0 88 360.0 26 C345.0 54 315.0 54 300.0 26 C285.0 123 255.0 123 240.0 26 C225.0 49 195.0 49 180.0 26 C165.0 95 135.0 95 120.0 26 C105.0 63 75.0 63 60.0 26 C45.0 116 15.0 116 0.0 26 L0 26 Z"/>
-        <path fill="none" stroke="rgba(212,168,83,0.35)" stroke-width="1.5" d="M0 20 H1440" opacity="0.5"/>
-      </svg>
+      <div class="cin-detail" aria-hidden="true"><img src="images/gallery/photo-13.jpg" alt="" loading="lazy"></div>
+      <p class="cin-phrase" data-i18n="cinema.phrase">L'art du gâteau sur mesure</p>
+      <div class="cin-ctas">
+        <a href="#configurateur" class="vn-btn vn-btn-primary" data-i18n="hero.cta1">Composer mon gâteau <span aria-hidden="true">→</span></a>
+        <a href="galerie.html" class="vn-btn vn-btn-ghost" data-i18n="hero.cta2">Voir les créations</a>
+      </div>
+      <p class="cin-scroll" data-i18n="an.scroll">Fais défiler ↓</p>
     </div>
   </section>
 
@@ -462,6 +457,7 @@
   <script src="js/i18n.js?v=4"></script>
   <script src="js/app.js?v=5"></script>
   <script src="js/venom.js?v=1" defer></script>
+  <script src="js/cinema.js?v=1" defer></script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
