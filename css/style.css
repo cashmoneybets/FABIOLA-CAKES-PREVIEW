@@ -1534,3 +1534,34 @@ a.pay-method:hover { transform: translateY(-2px); border-color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
   .cb-dust i { animation: none; opacity: 0.4; }
 }
+
+.cb-film { position: absolute; inset: 0; z-index: 2; background: #0b0b0d; }
+
+.cb-film img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cb-film img.on { opacity: 1; }
+
+.cb-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  height: 2px;
+  z-index: 32;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cb-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-3), var(--gold-2));
+}
