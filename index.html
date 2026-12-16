@@ -23,11 +23,168 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="stylesheet" href="css/lux2.css?v=1">
-  <script>
-  history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  window.scrollTo(0, 0);
-  </script>
+  <style>
+  /* ===== Lookbook bordeaux — d'après la référence ===== */
+  :root { --lb-bg:#150a0f; --lb-ink:#f7ecee; --lb-mid:#b49b98; --lb-dim:#8a746f; --lb-rose:#c6988b; --lb-rose2:#e8cfc6; --lb-wine:#75273d; }
+  html, body { background: var(--lb-bg); }
+  body { overflow-x: clip; }
+  .lux-loader-name em { font-style: italic; color: var(--rose, #c6988b); }
+
+  /* Header */
+  .lb-head {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 60;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 22px clamp(16px, 3vw, 46px);
+  }
+  .lb-brand { font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: .18em; color: var(--lb-ink); text-decoration: none; }
+  .lb-brand em { font-style: italic; color: var(--lb-rose); }
+  .lb-tabs { display: flex; gap: 34px; justify-content: center; }
+  .lb-tabs a { font: 500 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--lb-dim); text-decoration: none; transition: color .25s; }
+  .lb-tabs a:hover { color: var(--lb-ink); }
+  .lb-right { justify-self: end; display: flex; align-items: center; gap: 16px; }
+  .lb-cta {
+    font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+    color: #fff7f4; text-decoration: none; padding: 11px 20px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--lb-wine), #8f4452);
+    border: 1px solid rgba(232, 207, 198, .35);
+    box-shadow: 0 10px 30px -12px rgba(143, 68, 82, .8);
+    transition: transform .3s var(--ease-lux, cubic-bezier(.22,1,.36,1)), box-shadow .3s;
+  }
+  .lb-cta:hover { transform: translateY(-1px); box-shadow: 0 14px 40px -12px rgba(198, 152, 139, .5); }
+  .lang-switch { position: static; }
+  .lang-switch .lang-btn { color: var(--lb-dim); }
+  .lang-switch .lang-btn.lang-active, .lang-switch .lang-btn:hover { color: var(--lb-ink); }
+  .lang-switch { background: rgba(28, 13, 18, .55); border-color: rgba(198, 152, 139, .2); }
+
+  /* Stage */
+  .lb-stage {
+    position: relative; height: 100svh; min-height: 560px; overflow: hidden;
+    touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    background:
+      radial-gradient(75% 60% at 68% 45%, rgba(117, 39, 61, .38), transparent 70%),
+      linear-gradient(180deg, #1c0d12 0%, #2c1720 52%, #150a0f 100%);
+    outline: none;
+  }
+  .lb-stage::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(21,10,15,.5) 0%, transparent 22%, transparent 70%, rgba(21,10,15,.78) 100%);
+  }
+  .lb-line { position: absolute; inset: 0; }
+  .lb-m { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, filter; }
+  .lb-m .lb-photo {
+    position: relative; width: 100%; height: 100%; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(232, 207, 198, .16);
+    box-shadow: 0 60px 120px -40px rgba(0, 0, 0, .8);
+    background: #241319;
+  }
+  .lb-m .lb-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lb-m::before {
+    content: ""; position: absolute; left: 6%; right: 6%; bottom: -2.2%; height: 3.4%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent);
+  }
+  .lb-intro { position: absolute; z-index: 20; left: clamp(16px, 3vw, 46px); top: 108px; max-width: 400px; pointer-events: none; }
+  .lb-intro .lb-eyebrow {
+    font: 600 11px/1 var(--sans); letter-spacing: .42em; text-transform: uppercase; color: var(--lb-rose);
+    margin-bottom: 14px;
+  }
+  .lb-intro h2 {
+    font-family: var(--serif); font-weight: 400; font-style: italic;
+    font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; color: var(--lb-ink);
+  }
+  .lb-intro p { margin-top: 14px; font: 400 14px/1.65 var(--sans); color: var(--lb-mid); }
+  .lb-tag { position: absolute; z-index: 20; left: clamp(16px, 3vw, 46px); bottom: clamp(24px, 5vh, 44px); }
+  .lb-look { display: flex; align-items: baseline; gap: .5em; pointer-events: none; }
+  .lb-look .lb-word {
+    font: 500 12px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--lb-mid);
+  }
+  .lb-win { height: 44px; overflow: hidden; }
+  .lb-roll { display: block; will-change: transform; }
+  .lb-roll b {
+    display: block; font-family: var(--serif); font-weight: 700; font-style: italic;
+    font-size: 40px; line-height: 44px; color: var(--lb-rose2);
+    text-shadow: 0 0 30px rgba(198, 152, 139, .35);
+  }
+  .lb-links { display: flex; gap: 26px; margin-top: 16px; flex-wrap: wrap; }
+  .lb-links a {
+    font: 500 11.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase;
+    color: var(--lb-rose2); text-decoration: none; padding-bottom: 5px; border-bottom: 1px solid rgba(232, 207, 198, .4);
+    transition: color .25s, border-color .25s;
+  }
+  .lb-links a:hover { color: #fff; border-color: #fff; }
+  .lb-arrows { position: absolute; z-index: 20; right: clamp(16px, 3vw, 46px); bottom: clamp(24px, 5vh, 44px); display: flex; gap: 10px; }
+  .lb-arrows button {
+    width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(232, 207, 198, .3);
+    background: rgba(28, 13, 18, .5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    color: var(--lb-rose2); font-size: 20px; cursor: pointer; transition: border-color .25s, color .25s, transform .3s var(--ease-lux, cubic-bezier(.22,1,.36,1));
+  }
+  .lb-arrows button:hover { border-color: var(--lb-rose); color: #fff; transform: translateY(-2px); }
+  .lb-ring {
+    position: absolute; z-index: 30; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+    border: 2px solid rgba(232, 207, 198, .8); border-radius: 99px; pointer-events: none; opacity: 0;
+    transition: width .22s cubic-bezier(.2,.8,.2,1), height .22s cubic-bezier(.2,.8,.2,1), margin .22s cubic-bezier(.2,.8,.2,1), opacity .25s;
+  }
+  .lb-ring.show { opacity: .9; }
+  .lb-ring.drag { width: 84px; height: 34px; margin: -17px 0 0 -42px; }
+  .lb-hint {
+    position: absolute; z-index: 20; left: 50%; top: 88px; transform: translateX(-50%);
+    font: 500 10.5px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--lb-dim);
+    pointer-events: none;
+  }
+
+  /* Rail */
+  .lb-railcol { position: absolute; z-index: 25; top: 0; right: 0; bottom: 0; width: clamp(240px, 24vw, 372px); overflow: hidden; }
+  .lb-railcol::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(36, 19, 25, .55), rgba(21, 10, 15, .75));
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border-left: 1px solid rgba(198, 152, 139, .14);
+  }
+  .lb-card {
+    position: absolute; left: 0; top: 0; width: 100%;
+    display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center;
+    padding: 18px 22px; will-change: transform;
+  }
+  .lb-card .lb-thumb {
+    width: 96px; height: 120px; border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(232, 207, 198, .18); box-shadow: 0 16px 40px -18px rgba(0,0,0,.7);
+  }
+  .lb-card .lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lb-card .lb-card-name { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--lb-ink); }
+  .lb-card .lb-card-sub { margin-top: 6px; font: 500 10px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--lb-dim); }
+  .lb-card a.lb-card-cta {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+    font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--lb-rose2); text-decoration: none; transition: color .25s;
+  }
+  .lb-card a.lb-card-cta:hover { color: #fff; }
+
+  /* Grain */
+  .lb-grain {
+    position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  @media (max-width: 900px) {
+    .lb-tabs { display: none; }
+    .lb-railcol { top: auto; width: 100%; height: 168px; }
+    .lb-railcol::before { border-left: none; border-top: 1px solid rgba(198, 152, 139, .14); }
+    .lb-card { grid-template-columns: 84px 1fr; padding: 12px 16px; }
+    .lb-card .lb-thumb { width: 84px; height: 104px; }
+    .lb-stage { height: calc(100svh - 168px); min-height: 480px; }
+    .lb-intro { top: 86px; max-width: calc(100% - 32px); }
+    .lb-intro p { display: none; }
+    .lb-intro h2 { font-size: 22px; }
+    .lb-hint { display: none; }
+    .lb-roll b { font-size: 30px; line-height: 36px; }
+    .lb-win { height: 36px; }
+    .lb-head { padding: 14px 16px; }
+    .lb-arrows { bottom: 190px; }
+    .lb-tag { bottom: 200px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lb-roll { transition: none; }
+  }
+  </style>
 </head>
 <body>
 
@@ -37,64 +194,52 @@
     <div class="lux-loader-status" data-i18n="loader.text">Chargement…</div>
   </div>
 
-  <nav class="lux-topbar" aria-label="Navigation">
-    <a href="galerie.html" data-i18n="gallery.title">Mes créations</a>
-    <span class="lux-dot lux-hide-m" aria-hidden="true"></span>
-    <a class="lux-hide-m" href="#tarifs" data-i18n="price.kicker">Tarifs</a>
-    <span class="lux-dot" aria-hidden="true"></span>
-    <a href="#configurateur" data-i18n="config.kicker">Commander</a>
-  </nav>
-
-  <div class="lang-switch" role="group" aria-label="Language">
-    <button class="lang-btn" data-lang="fr" type="button">FR</button>
-    <button class="lang-btn" data-lang="en" type="button">EN</button>
-    <button class="lang-btn" data-lang="de" type="button">DE</button>
-    <button class="lang-btn" data-lang="lb" type="button">LUX</button>
-  </div>
-
-  <header class="hero" id="accueil">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-particles" aria-hidden="true"></div>
-    <div class="hero-content reveal">
-      <div class="hero-logo" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <path d="M20 44h24M16 52h32"/>
-          <path d="M18 44v-8c0-2 2-4 4-4h20c2 0 4 2 4 4v8"/>
-          <path d="M22 32v-8c0-2 2-4 4-4h12c2 0 4 2 4 4v8"/>
-          <path d="M32 20v-6"/>
-          <path d="M32 10c-2.5 0-4-1.5-4-3.5C28 4.5 30 3 32 3s4 1.5 4 3.5c0 2-1.5 3.5-4 3.5z" fill="currentColor" stroke="none"/>
-        </svg>
+  <header class="lb-head">
+    <a class="lb-brand" href="index.html">Fabiola <em>Cakes</em></a>
+    <nav class="lb-tabs" aria-label="Sections">
+      <a href="galerie.html" data-i18n="gallery.title">Mes créations</a>
+      <a href="#process" data-i18n="process.kicker">Savoir-faire</a>
+      <a href="#tarifs" data-i18n="price.kicker">Tarifs</a>
+      <a href="#contact" data-i18n="contact.kicker">Contact</a>
+    </nav>
+    <div class="lb-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="fr" type="button">FR</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="de" type="button">DE</button>
+        <button class="lang-btn" data-lang="lb" type="button">LUX</button>
       </div>
-      <p class="hero-over" data-i18n="hero.over">Préparation de gâteaux</p>
-      <p class="hero-tagline" data-i18n="hero.tagline">L'art du gâteau sur mesure</p>
-      <h1 class="hero-title">Fabiola <span>Lleshi</span></h1>
-      <p class="hero-sub" data-i18n="hero.sub">Layer cakes sur mesure, façonnés avec amour à Luxembourg</p>
-      <div class="hero-ctas">
-        <a href="#configurateur" class="btn btn-gold" data-i18n="config.kicker">Commander <span class="lux-arrow">→</span></a>
-        <a href="galerie.html" class="btn btn-ghost" data-i18n="hero.discover">Découvrir nos créations <span class="lux-arrow">→</span></a>
-      </div>
-      <div class="hero-badges">
-        <span data-i18n="hero.badge1">🎂 100 % sur mesure</span>
-        <span data-i18n="hero.badge2">📍 Luxembourg</span>
-        <span data-i18n="hero.badge3">💬 Commande via WhatsApp</span>
-      </div>
+      <a class="lb-cta" href="#configurateur" data-i18n="config.kicker">Commander</a>
     </div>
-    <a href="#process" class="scroll-hint" aria-label="Scroll">
-      <span></span>
-    </a>
   </header>
 
+  <section class="lb-stage" id="stage" aria-label="Créations. Faites glisser, cliquez ou utilisez les flèches." tabindex="0">
+    <div class="lb-line" id="lb-line"></div>
+    <div class="lb-intro">
+      <p class="lb-eyebrow" data-i18n="hero.over">Préparation de gâteaux</p>
+      <h2 data-i18n="hero.tagline">L'art du gâteau sur mesure</h2>
+      <p data-i18n="stage.intro">Chaque création naît d'une émotion et prend vie dans notre atelier à Luxembourg. Faites glisser : les gâteaux avancent vers vous.</p>
+    </div>
+    <p class="lb-hint" data-i18n="stage.hint">Glissez pour découvrir</p>
+    <div class="lb-tag">
+      <div class="lb-look" aria-live="polite">
+        <span class="lb-word" data-i18n="look.word">Création</span>
+        <span class="lb-win"><span class="lb-roll" id="lb-roll"></span></span>
+      </div>
+      <div class="lb-links">
+        <a href="#configurateur" data-i18n="look.configure">Composer ce gâteau</a>
+        <a href="galerie.html" data-i18n="gallery.all">Toute la galerie</a>
+      </div>
+    </div>
+    <div class="lb-arrows">
+      <button type="button" id="lb-prev" aria-label="Précédent">←</button>
+      <button type="button" id="lb-next" aria-label="Suivant">→</button>
+    </div>
+    <div class="lb-ring" id="lb-ring"></div>
+    <aside class="lb-railcol" id="lb-railcol" aria-label="Créations"></aside>
+  </section>
+
   <main>
-    <section class="section" id="creations" style="padding-top: 30px">
-      <div class="section-head reveal" data-lux>
-        <p class="section-kicker" data-i18n="gallery.kicker">Galerie</p>
-        <h2 data-i18n="gallery.title">Mes créations</h2>
-        <p class="section-desc" data-i18n="gallery.desc">Chaque gâteau est unique. Touchez une photo pour la découvrir, puis composez le vôtre.</p>
-      </div>
-      <div class="lux-rail-wrap">
-        <div class="lux-rail" id="lux-rail" aria-label="Créations"></div>
-      </div>
-    </section>
     <section class="section section-alt" id="process">
       <div class="section-head reveal">
         <p class="section-kicker" data-i18n="process.kicker">Savoir-faire</p>
@@ -362,25 +507,18 @@
         </div>
       </div>
     </section>
-  </main>
+</main>
 
   <footer class="footer">
     <p>© <span id="year"></span> Fabiola Lleshi — <span data-i18n="footer.tag">Préparation de gâteaux · Luxembourg</span></p>
-  </footer>
 
-  <div class="lightbox" id="lightbox" hidden>
-    <button class="lb-close" id="lb-close" aria-label="Fermer">✕</button>
-    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Précédent">‹</button>
-    <figure class="lb-figure"><img id="lb-img" alt=""></figure>
-    <button class="lb-nav lb-next" id="lb-next" aria-label="Suivant">›</button>
-  </div>
+
+  <div class="lb-grain" aria-hidden="true"></div>
 
   <script src="js/data.js?v=4"></script>
   <script src="js/i18n.js?v=4"></script>
   <script src="js/app.js?v=5"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="js/motion2.js?v=1" defer></script>
+  <script src="js/lookbook.js?v=1" defer></script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {

@@ -146,6 +146,11 @@ const I18N = {
     'hero.tagline': "L'art du gâteau sur mesure",
     'hero.discover': 'Découvrir nos créations',
     'gallery.count': '55 photos',
+    'stage.intro': "Chaque création naît d'une émotion et prend vie dans notre atelier à Luxembourg. Faites glisser : les gâteaux avancent vers vous.",
+    'stage.hint': 'Glissez pour découvrir',
+    'look.word': 'Création',
+    'look.configure': 'Composer ce gâteau',
+    'gallery.all': 'Toute la galerie',
   },
   en: {
     'hero.over': 'Cake designer',
@@ -294,6 +299,11 @@ const I18N = {
     'hero.tagline': 'The art of the custom cake',
     'hero.discover': 'Discover our creations',
     'gallery.count': '55 photos',
+    'stage.intro': "Every creation starts from an emotion and comes to life in our Luxembourg atelier. Drag to explore: the cakes move towards you.",
+    'stage.hint': 'Drag to explore',
+    'look.word': 'Creation',
+    'look.configure': 'Build this cake',
+    'gallery.all': 'The full gallery',
   },
   de: {
     'hero.over': 'Tortenatelier',
@@ -442,6 +452,11 @@ const I18N = {
     'hero.tagline': 'Die Kunst des maßgeschneiderten Kuchens',
     'hero.discover': 'Unsere Kreationen entdecken',
     'gallery.count': '55 Fotos',
+    'stage.intro': "Jede Kreation entsteht aus einer Emotion und wird in unserem Atelier in Luxemburg zum Leben erweckt. Ziehen Sie, um zu entdecken.",
+    'stage.hint': 'Ziehen zum Entdecken',
+    'look.word': 'Kreation',
+    'look.configure': 'Diesen Kuchen gestalten',
+    'gallery.all': 'Die ganze Galerie',
   },
   lb: {
     'hero.over': 'Kuchendesign',
@@ -590,5 +605,10 @@ const I18N = {
     'hero.tagline': 'D’Konscht vum personaliséierte Kuch',
     'hero.discover': 'Eis Kreatiounen entdecken',
     'gallery.count': '55 Fotoen',
+    'stage.intro': "Jeed Kreatioun entsteet aus engem Gefill a lieft an eisem Atelier zu Lëtzebuerg. Fir ze entdecken, einfach zéien.",
+    'stage.hint': 'Zéie fir ze entdecken',
+    'look.word': 'Kreatioun',
+    'look.configure': 'Dëse Kuch gestalten',
+    'gallery.all': 'Dé ganz Galerie',
   }
 };
