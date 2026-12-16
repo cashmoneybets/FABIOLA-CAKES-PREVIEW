@@ -20,10 +20,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=9">
-  <link rel="stylesheet" href="css/rise.css?v=1">
-  <link rel="stylesheet" href="css/remix.css?v=1">
+  <link rel="stylesheet" href="css/venom.css?v=1">
   <script>
   history.scrollRestoration = 'manual';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -31,128 +30,179 @@
   </script>
 <body>
 
-  <nav class="rb-nav" aria-label="Navigation principale">
-    <a class="rb-nav-brand" href="#accueil">Fabiola <em>Cakes</em></a>
-    <a class="rb-link" href="#creations" data-i18n="gallery.title">La galerie</a>
-    <a class="rb-link" href="#saveurs" data-i18n="flavours.title">Les saveurs</a>
-    <a class="rb-link" href="#tarifs" data-i18n="price.kicker">Tarifs</a>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button class="lang-btn" data-lang="fr" type="button">FR</button>
-      <button class="lang-btn" data-lang="en" type="button">EN</button>
-      <button class="lang-btn" data-lang="de" type="button">DE</button>
-      <button class="lang-btn" data-lang="lb" type="button">LUX</button>
+  <header class="vn-nav">
+    <div class="vn-nav-in">
+      <a href="#accueil" class="vn-logo">Fabiola<i>.</i></a>
+      <nav class="vn-links" aria-label="Navigation principale">
+        <a class="vn-nl" href="#featured" data-i18n="nav.featured">Créations</a>
+        <a class="vn-nl" href="#menu" data-i18n="nav.menu">Menu</a>
+        <a class="vn-nl" href="#avis" data-i18n="nav.reviews">Avis</a>
+        <a class="vn-nl" href="#configurateur" data-i18n="nav.order">Commander</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="fr" type="button">FR</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="de" type="button">DE</button>
+          <button class="lang-btn" data-lang="lb" type="button">LUX</button>
+        </div>
+      </nav>
+      <button class="vn-burger" aria-label="Menu" type="button">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <a class="rb-cta" href="#configurateur" data-i18n="hero.cta1">Composer mon gâteau</a>
-  </nav>
+  </header>
+  <div class="vn-overlay">
+    <a href="#featured" data-i18n="nav.featured">Créations</a>
+    <a href="#menu" data-i18n="nav.menu">Menu</a>
+    <a href="#avis" data-i18n="nav.reviews">Avis</a>
+    <a href="#configurateur" data-i18n="nav.order">Commander</a>
+  </div>
 
-  <header class="rb-hero" id="accueil">
-    <h1 class="rb-hero-type"><span>FABIOLA</span><span>Cakes</span></h1>
-    <figure class="rb-corner rb-c-tl" data-rate="-0.55" aria-hidden="true"><img src="images/gallery/photo-01.jpg" alt="" loading="lazy"></figure>
-    <figure class="rb-corner rb-c-tr" data-rate="-0.85" aria-hidden="true"><img src="images/gallery/photo-07.jpg" alt="" loading="lazy"></figure>
-    <figure class="rb-corner rb-c-bl" data-rate="0.35" aria-hidden="true"><img src="images/gallery/photo-12.jpg" alt="" loading="lazy"></figure>
-    <figure class="rb-corner rb-c-br" data-rate="1.4" aria-hidden="true"><img src="images/gallery/photo-18.jpg" alt="" loading="lazy"></figure>
-    <div class="rb-chips" aria-hidden="true">
-      <i></i>
-      <i></i>
-      <i></i>
-      <i></i>
-      <i></i>
-      <i></i>
-    </div>
-    <figure class="rb-travel-anchor" id="rb-travel-a">
+  <section class="vn-hero" id="accueil" data-scope="hero">
+    <h1 class="vn-type" data-a='{"y":[[0,0],[1,90]],"o":[[0,1],[0.7,0.15]]}'><span>FABIOLA</span><span>Cakes</span></h1>
+    <figure class="vn-corner vn-c-tl" data-a='{"y":[[0,0],[1,-140]]}' aria-hidden="true"><img src="images/gallery/photo-01.jpg" alt="" loading="lazy"></figure>
+    <figure class="vn-corner vn-c-tr" data-a='{"y":[[0,0],[1,-220]]}' aria-hidden="true"><img src="images/gallery/photo-07.jpg" alt="" loading="lazy"></figure>
+    <figure class="vn-corner vn-c-bl" data-a='{"y":[[0,0],[1,90]]}' aria-hidden="true"><img src="images/gallery/photo-12.jpg" alt="" loading="lazy"></figure>
+    <figure class="vn-corner vn-c-br" data-a='{"y":[[0,0],[1,300]]}' aria-hidden="true"><img src="images/gallery/photo-18.jpg" alt="" loading="lazy"></figure>
+    <figure class="vn-top vn-t1" aria-hidden="true"><img src="images/gallery/photo-22.jpg" alt="" loading="lazy"></figure>
+    <figure class="vn-top vn-t2" aria-hidden="true"><img src="images/gallery/photo-30.jpg" alt="" loading="lazy"></figure>
+    <figure class="vn-travel-a" id="rb-travel-a" data-a='{"y":[[0,0],[1,60]]}'>
       <img id="rb-travel-img" src="images/gallery/photo-04.jpg" alt="Layer cake signature Fabiola Cakes" fetchpriority="high">
     </figure>
-    <div class="rb-hero-core">
+    <div class="vn-hero-foot">
       <p class="rb-eyebrow" data-i18n="hero.over">Préparation de gâteaux</p>
       <p class="rb-sub" data-i18n="hero.sub">Layer cakes sur mesure, façonnés avec amour à Luxembourg</p>
       <div class="rb-ctas">
-        <a href="#configurateur" class="rb-btn rb-btn-primary" data-i18n="hero.cta1">Composer mon gâteau <span aria-hidden="true">→</span></a>
-        <a href="#creations" class="rb-btn rb-btn-ghost" data-i18n="hero.cta2">Voir les créations</a>
+        <a href="#configurateur" class="vn-btn vn-btn-primary" data-i18n="hero.cta1">Composer mon gâteau <span aria-hidden="true">→</span></a>
+        <a href="#featured" class="vn-btn vn-btn-ghost" data-i18n="hero.cta2">Voir les créations</a>
       </div>
     </div>
-    <p class="rb-scrollhint" data-i18n="an.scroll">Fais défiler ↓</p>
-    <div class="rb-melt" aria-hidden="true">
-      <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
-        <path fill="#2b160b" d="M0 0 H1440 V26 C1425.0 47 1395.0 47 1380.0 26 C1365.0 97 1335.0 97 1320.0 26 C1305.0 65 1275.0 65 1260.0 26 C1245.0 127 1215.0 127 1200.0 26 C1185.0 56 1155.0 56 1140.0 26 C1125.0 106 1095.0 106 1080.0 26 C1065.0 42 1035.0 42 1020.0 26 C1005.0 118 975.0 118 960.0 26 C945.0 72 915.0 72 900.0 26 C885.0 93 855.0 93 840.0 26 C825.0 51 795.0 51 780.0 26 C765.0 130 735.0 130 720.0 26 C705.0 60 675.0 60 660.0 26 C645.0 102 615.0 102 600.0 26 C585.0 44 555.0 44 540.0 26 C525.0 111 495.0 111 480.0 26 C465.0 67 435.0 67 420.0 26 C405.0 88 375.0 88 360.0 26 C345.0 54 315.0 54 300.0 26 C285.0 123 255.0 123 240.0 26 C225.0 49 195.0 49 180.0 26 C165.0 95 135.0 95 120.0 26 C105.0 63 75.0 63 60.0 26 C45.0 116 15.0 116 0.0 26 L0 26 Z"/>
-        <path class="melt-sheen" d="M0 18 H1440" opacity="0.5"/>
-      </svg>
-    </div>
-  </header>
+    <p class="vn-scroll" data-i18n="an.scroll" data-a='{"o":[[0,1],[0.3,0]]}'>Fais défiler ↓</p>
+  </section>
 
-  <section class="rb-anatomy" id="anatomie" aria-label="Le gâteau, couche par couche">
-    <div class="rb-pin">
-      <div class="rb-pin-inner">
-        <div class="rb-cake3d" id="rb-cake3d" aria-hidden="true"></div>
-        <div class="rb-an-head">
-          <p class="section-kicker" data-i18n="process.kicker">Le processus</p>
-          <h2 data-i18n="an.title">Le gâteau, <em>couche par couche</em></h2>
-          <p data-i18n="an.sub">Faites défiler : chaque couche prend forme sous vos yeux, du studio à la signature.</p>
+  <section class="vn-featured" id="featured" data-scope="featured">
+    <div class="vn-wrap">
+      <div class="vn-feat-head" data-a='{"o":[[0,0],[0.15,1],[0.85,1],[1,0]]}'>
+        <div>
+          <p class="vn-kicker" data-i18n="featured.kicker">Sélection</p>
+          <h2 data-i18n="featured.title" data-a='{"x":[[0,-60],[0.25,0],[0.75,0],[1,60]]}'>Une sélection soignée</h2>
+          <p data-i18n="featured.sub" data-a='{"x":[[0,60],[0.25,0],[0.75,0],[1,-60]]}'>Nos créations les plus aimées, entre savoir-faire traditionnel et esthétique moderne.</p>
         </div>
-        <p class="rb-phase"><b id="rb-phase" data-i18n="an.studio">Le studio</b></p>
-        <div class="rb-hairline" aria-hidden="true"><i id="rb-bar"></i></div>
-        <p class="rb-scrollhint" data-i18n="an.scroll">Fais défiler ↓</p>
+        <a class="vn-btn-outline" href="galerie.html" data-i18n="featured.all">Voir tout</a>
+      </div>
+      <div class="vn-feat-grid">
+        <div>
+          <div class="vn-card">
+            <div class="vn-land" id="featured-cake-anchor" aria-hidden="true"></div>
+            <div class="vn-card-body">
+              <h3 data-i18n="featured.c1">Layer cake signature</h3>
+              <span data-i18n="featured.view">Voir</span>
+            </div>
+          </div>
+        </div>
+        <div data-a='{"y":[[0.1,80],[0.35,0],[0.65,0],[0.9,-80]]}'>
+          <div class="vn-card">
+            <div class="vn-card-img"><img src="images/gallery/photo-33.jpg" alt="Drip chocolat" loading="lazy"></div>
+            <div class="vn-card-body">
+              <h3 data-i18n="featured.c2">Drip chocolat</h3>
+              <span data-i18n="featured.view">Voir</span>
+            </div>
+          </div>
+        </div>
+        <div data-a='{"y":[[0.15,80],[0.4,0],[0.6,0],[0.85,-80]]}'>
+          <div class="vn-card">
+            <div class="vn-card-img"><img src="images/gallery/photo-41.jpg" alt="Fraise et chantilly" loading="lazy"></div>
+            <div class="vn-card-body">
+              <h3 data-i18n="featured.c3">Fraise &amp; chantilly</h3>
+              <span data-i18n="featured.view">Voir</span>
+            </div>
+          </div>
+        </div>
+        <div data-a='{"y":[[0.2,80],[0.45,0],[0.55,0],[0.8,-80]]}'>
+          <div class="vn-card">
+            <div class="vn-plate" aria-hidden="true"><i></i></div>
+            <div class="vn-card-body">
+              <h3 data-i18n="featured.c4">Votre création ici ?</h3>
+              <span data-i18n="featured.view">Voir</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="rb-sheet" id="saveurs">
-    <div id="rb-travel-b" aria-hidden="true"></div>
-    <div class="rb-shead">
-      <p class="section-kicker" data-i18n="flavours.kicker">Saveurs</p>
-      <h2 data-i18n="flavours.title">Les <em>saveurs</em></h2>
-      <p data-i18n="flavours.desc">Chaque gâteau commence par un choix : la base qui donnera le ton à toute votre création.</p>
-    </div>
-    <div class="rb-flavours">
-        <a class="rb-flavour" href="#configurateur" aria-label="Vanille">
-          <span class="rb-swatch" aria-hidden="true"><i style="background:#f7e8c8"></i><i style="background:#efd9a7"></i></span>
-          <span data-i18n="flavor.vanille">Vanille</span>
-        </a>
-        <a class="rb-flavour" href="#configurateur" aria-label="Chocolat">
-          <span class="rb-swatch" aria-hidden="true"><i style="background:#6b4429"></i><i style="background:#4a2d18"></i></span>
-          <span data-i18n="flavor.chocolat">Chocolat</span>
-        </a>
-        <a class="rb-flavour" href="#configurateur" aria-label="Fraise">
-          <span class="rb-swatch" aria-hidden="true"><i style="background:#f2a0b5"></i><i style="background:#e56a86"></i></span>
-          <span data-i18n="flavor.fraise">Fraise</span>
-        </a>
-        <a class="rb-flavour" href="#configurateur" aria-label="Caramel">
-          <span class="rb-swatch" aria-hidden="true"><i style="background:#e0a45c"></i><i style="background:#c07f2e"></i></span>
-          <span data-i18n="flavor.caramel">Caramel</span>
-        </a>
-        <a class="rb-flavour" href="#configurateur" aria-label="Kinder Bueno">
-          <span class="rb-swatch" aria-hidden="true"><i style="background:#a9703c"></i><i style="background:#7c4c22"></i></span>
-          <span data-i18n="flavor.kinder-bueno">Kinder Bueno</span>
-        </a>
-        <a class="rb-flavour" href="#configurateur" aria-label="Pistache">
-          <span class="rb-swatch" aria-hidden="true"><i style="background:#bcd49a"></i><i style="background:#96b56e"></i></span>
-          <span data-i18n="flavor.pistache">Pistache</span>
-        </a>
-        <a class="rb-flavour" href="#configurateur" aria-label="Autre">
-          <span class="rb-swatch" aria-hidden="true"><i style="background:#cfcfcf"></i><i style="background:#a8a8a8"></i></span>
-          <span data-i18n="flavor.autre">Autre</span>
-        </a>
+  <section class="vn-menu" id="menu" data-scope="menu">
+    <div class="vn-wrap">
+      <div class="vn-menu-head" data-a='{"y":[[0,60],[0.2,0],[0.8,0],[1,-60]],"o":[[0,0],[0.15,1],[0.85,1],[1,0]]}'>
+        <p class="vn-kicker" data-i18n="menu.kicker">La carte</p>
+        <h2 data-i18n="menu.title">La Collection</h2>
+        <div class="vn-line" aria-hidden="true"></div>
+        <p data-i18n="menu.sub">Des gâteaux méticuleusement travaillés, qui marient ingrédients de saison et techniques actuelles.</p>
+      </div>
+      <div class="vn-menu-grid">
+        <div class="vn-item" data-a='{"x":[[0.02,-40],[0.30000000000000004,0]],"y":[[0.02,40],[0.30000000000000004,0]],"o":[[0.02,0],[0.30000000000000004,1]]}'>
+          <div class="vn-item-img"><img src="images/gallery/photo-02.jpg" alt="Mariage" loading="lazy"></div>
+          <div class="vn-item-top"><div><h4 data-i18n="menu.c1">Mariage</h4><p data-i18n="menu.d1">La pièce montée de votre grand jour, élégante et personnalisée.</p></div></div>
+          <a class="vn-item-btn" href="#configurateur" data-i18n="menu.order">Commander</a>
+          <div class="vn-item-line" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="vn-item" data-a='{"x":[[0.04,40],[0.32,0]],"y":[[0.04,40],[0.32,0]],"o":[[0.04,0],[0.32,1]]}'>
+          <div class="vn-item-img"><img src="images/gallery/photo-05.jpg" alt="Anniversaire" loading="lazy"></div>
+          <div class="vn-item-top"><div><h4 data-i18n="menu.c2">Anniversaire</h4><p data-i18n="menu.d2">Un layer cake qui fait souffler les bougies en beauté.</p></div></div>
+          <a class="vn-item-btn" href="#configurateur" data-i18n="menu.order">Commander</a>
+          <div class="vn-item-line" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="vn-item" data-a='{"x":[[0.06,-40],[0.34,0]],"y":[[0.06,40],[0.34,0]],"o":[[0.06,0],[0.34,1]]}'>
+          <div class="vn-item-img"><img src="images/gallery/photo-09.jpg" alt="Kids" loading="lazy"></div>
+          <div class="vn-item-top"><div><h4 data-i18n="menu.c3">Kids</h4><p data-i18n="menu.d3">Couleurs, sprinkles et joie pour les petites fêtes.</p></div></div>
+          <a class="vn-item-btn" href="#configurateur" data-i18n="menu.order">Commander</a>
+          <div class="vn-item-line" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="vn-item" data-a='{"x":[[0.08,-40],[0.36000000000000004,0]],"y":[[0.08,40],[0.36000000000000004,0]],"o":[[0.08,0],[0.36000000000000004,1]]}'>
+          <div class="vn-item-img"><img src="images/gallery/photo-13.jpg" alt="Luxe" loading="lazy"></div>
+          <div class="vn-item-top"><div><h4 data-i18n="menu.c4">Luxe</h4><p data-i18n="menu.d4">Finitions dorées et saveurs rares pour les grandes occasions.</p></div></div>
+          <a class="vn-item-btn" href="#configurateur" data-i18n="menu.order">Commander</a>
+          <div class="vn-item-line" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="vn-item" data-a='{"x":[[0.1,40],[0.38,0]],"y":[[0.1,40],[0.38,0]],"o":[[0.1,0],[0.38,1]]}'>
+          <div class="vn-item-img"><img src="images/gallery/photo-21.jpg" alt="Élégant" loading="lazy"></div>
+          <div class="vn-item-top"><div><h4 data-i18n="menu.c5">Élégant</h4><p data-i18n="menu.d5">Lignes épurées, glaçage parfait, chic absolu.</p></div></div>
+          <a class="vn-item-btn" href="#configurateur" data-i18n="menu.order">Commander</a>
+          <div class="vn-item-line" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="vn-item" data-a='{"x":[[0.12000000000000001,-40],[0.4,0]],"y":[[0.12000000000000001,40],[0.4,0]],"o":[[0.12000000000000001,0],[0.4,1]]}'>
+          <div class="vn-item-img"><img src="images/gallery/photo-27.jpg" alt="Sur mesure" loading="lazy"></div>
+          <div class="vn-item-top"><div><h4 data-i18n="menu.c6">Sur mesure</h4><p data-i18n="menu.d6">Vous rêvez d'un gâteau unique ? On le crée ensemble.</p></div></div>
+          <a class="vn-item-btn" href="#configurateur" data-i18n="menu.order">Commander</a>
+          <div class="vn-item-line" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <div class="vn-menu-foot rv">
+        <p data-i18n="menu.count">6 catégories — chaque gâteau est 100 % personnalisable</p>
+        <a class="vn-btn vn-btn-primary" href="galerie.html" data-i18n="menu.all">Voir toutes les créations <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="creations">
-    <div class="rb-gal-head">
-      <div>
-        <p class="section-kicker" data-i18n="gallery.kicker">La galerie</p>
-        <h2 data-i18n="gallery.title">La <em>galerie</em></h2>
+  <section class="vn-reviews" id="avis" data-scope="reviews">
+    <div class="vn-reviews-bg" data-a='{"y":[[0,-60],[1,60]]}' aria-hidden="true"></div>
+    <div class="vn-wrap">
+      <div data-a='{"y":[[0,50],[0.25,0],[0.75,0],[1,-50]],"o":[[0,0],[0.2,1],[0.8,1],[1,0]]}'>
+        <h2 data-i18n="reviews.title">Mots gourmands</h2>
+        <div class="vn-line" aria-hidden="true"></div>
+        <p class="vn-reviews-sub" data-i18n="reviews.sub">Ceux qui ont goûté nos créations vous le disent mieux que nous.</p>
       </div>
-      <a class="rb-gal-link" href="galerie.html" data-i18n="creations.all">Toute la galerie →</a>
-    </div>
-    <div class="rb-track" id="rb-track">
-          <figure class="rb-shot" data-gallery-index="1"><img src="images/gallery/photo-01.jpg" alt="Création Fabiola Cakes 01" loading="lazy"><figcaption>01</figcaption></figure>
-          <figure class="rb-shot" data-gallery-index="2"><img src="images/gallery/photo-02.jpg" alt="Création Fabiola Cakes 02" loading="lazy"><figcaption>02</figcaption></figure>
-          <figure class="rb-shot" data-gallery-index="3"><img src="images/gallery/photo-03.jpg" alt="Création Fabiola Cakes 03" loading="lazy"><figcaption>03</figcaption></figure>
-          <figure class="rb-shot" data-gallery-index="4"><img src="images/gallery/photo-04.jpg" alt="Création Fabiola Cakes 04" loading="lazy"><figcaption>04</figcaption></figure>
-          <figure class="rb-shot" data-gallery-index="5"><img src="images/gallery/photo-05.jpg" alt="Création Fabiola Cakes 05" loading="lazy"><figcaption>05</figcaption></figure>
-          <figure class="rb-shot" data-gallery-index="6"><img src="images/gallery/photo-06.jpg" alt="Création Fabiola Cakes 06" loading="lazy"><figcaption>06</figcaption></figure>
-          <figure class="rb-shot" data-gallery-index="7"><img src="images/gallery/photo-07.jpg" alt="Création Fabiola Cakes 07" loading="lazy"><figcaption>07</figcaption></figure>
-          <figure class="rb-shot" data-gallery-index="8"><img src="images/gallery/photo-08.jpg" alt="Création Fabiola Cakes 08" loading="lazy"><figcaption>08</figcaption></figure>
-          <figure class="rb-shot" data-gallery-index="9"><img src="images/gallery/photo-09.jpg" alt="Création Fabiola Cakes 09" loading="lazy"><figcaption>09</figcaption></figure>
-          <figure class="rb-shot" data-gallery-index="10"><img src="images/gallery/photo-10.jpg" alt="Création Fabiola Cakes 10" loading="lazy"><figcaption>10</figcaption></figure>
+      <div class="vn-rev-grid">
+        <div class="vn-rev-card" data-a='{"x":[[0.1,-60],[0.35,0],[0.65,0],[0.9,60]],"o":[[0.1,0],[0.3,1],[0.7,1],[0.9,0]]}'>
+          <p class="stars" aria-hidden="true">★★★★★</p>
+          <blockquote data-i18n="reviews.q1">« Le gâteau d'anniversaire était magnifique et délicieux. Toute la famille a adoré ! »</blockquote>
+          <cite data-i18n="reviews.a1">Sarah — Luxembourg</cite>
+        </div>
+        <div class="vn-rev-card" data-a='{"x":[[0.1,60],[0.35,0],[0.65,0],[0.9,-60]],"o":[[0.1,0],[0.3,1],[0.7,1],[0.9,0]]}'>
+          <p class="stars" aria-hidden="true">★★★★★</p>
+          <blockquote data-i18n="reviews.q2">« Un layer cake de mariage sublime, aussi beau que bon. Merci Fabiola ! »</blockquote>
+          <cite data-i18n="reviews.a2">Tom &amp; Laura — Esch</cite>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -386,11 +436,13 @@
         </div>
       </div>
     </section>
-  
   </main>
 
-  <footer class="footer">
-    <p>© <span id="year"></span> Fabiola Lleshi — <span data-i18n="footer.tag">Préparation de gâteaux · Luxembourg</span></p>
+  <footer class="vn-footer">
+    <div class="vn-wrap vn-footer-in">
+      <span class="vn-logo">Fabiola<i>.</i></span>
+      <p>© <span id="year"></span> Fabiola Lleshi — <span data-i18n="footer.tag">Préparation de gâteaux · Luxembourg</span></p>
+    </div>
   </footer>
 
   <div class="lightbox" id="lightbox" hidden>
@@ -400,11 +452,10 @@
     <button class="lb-nav lb-next" id="lb-next" aria-label="Suivant">›</button>
   </div>
 
-  <script src="js/data.js?v=4"></script>
+    <script src="js/data.js?v=4"></script>
   <script src="js/i18n.js?v=4"></script>
   <script src="js/app.js?v=5"></script>
-  <script src="js/cake3d.js?v=1" defer></script>
-  <script src="js/remix.js?v=1" defer></script>
+  <script src="js/venom.js?v=1" defer></script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
