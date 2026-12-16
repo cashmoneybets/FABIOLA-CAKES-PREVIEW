@@ -27,8 +27,23 @@
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   window.scrollTo(0, 0);
   </script>
+  <link rel="stylesheet" href="css/lux.css?v=1">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
+
+  <div class="lux-loader" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M20 44h24M16 52h32"/>
+      <path d="M18 44v-8c0-2 2-4 4-4h20c2 0 4 2 4 4v8"/>
+      <path d="M22 32v-8c0-2 2-4 4-4h12c2 0 4 2 4 4v8"/>
+      <path d="M32 20v-6"/>
+      <path d="M32 10c-2.5 0-4-1.5-4-3.5C28 4.5 30 3 32 3s4 1.5 4 3.5c0 2-1.5 3.5-4 3.5z" fill="currentColor" stroke="none"/>
+    </svg>
+    <div class="lux-loader-name">Fabiola Cakes</div>
+    <div class="lux-loader-bar"><i></i></div>
+  </div>
 
   <div class="lang-switch" role="group" aria-label="Language">
     <button class="lang-btn" data-lang="fr" type="button">FR</button>
@@ -37,24 +52,31 @@
     <button class="lang-btn" data-lang="lb" type="button">LUX</button>
   </div>
 
-  <header class="hero" id="accueil">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-particles" aria-hidden="true"></div>
-    <div class="hero-content reveal">
-      <div class="hero-logo" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <path d="M20 44h24M16 52h32"/>
-          <path d="M18 44v-8c0-2 2-4 4-4h20c2 0 4 2 4 4v8"/>
-          <path d="M22 32v-8c0-2 2-4 4-4h12c2 0 4 2 4 4v8"/>
-          <path d="M32 20v-6"/>
-          <path d="M32 10c-2.5 0-4-1.5-4-3.5C28 4.5 30 3 32 3s4 1.5 4 3.5c0 2-1.5 3.5-4 3.5z" fill="currentColor" stroke="none"/>
-        </svg>
-      </div>
+  <nav class="lux-nav" aria-label="Navigation">
+    <a class="lux-nav-brand" href="index.html">Fabiola <em>Cakes</em></a>
+    <a class="lux-link" href="galerie.html" data-i18n="gallery.title">Mes créations</a>
+    <a class="lux-link" href="#process" data-i18n="process.kicker">Savoir-faire</a>
+    <a class="lux-link" href="#tarifs" data-i18n="price.kicker">Tarifs</a>
+    <a class="lux-link" href="#contact" data-i18n="contact.kicker">Contact</a>
+    <a class="lux-cta" href="#configurateur" data-i18n="config.kicker">Commander</a>
+  </nav>
+
+  <header class="hero-lux" id="accueil">
+    <div class="hero-media lux-parallax-slow" aria-hidden="true">
+      <img src="images/og-cover-v2.jpg" alt="" fetchpriority="high">
+    </div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
       <p class="hero-over" data-i18n="hero.over">Préparation de gâteaux</p>
-      <h1 class="hero-title">Fabiola <span>Lleshi</span></h1>
+      <h1 class="hero-title">
+        <span class="lux-line"><span>Fabiola</span></span>
+        <span class="lux-line"><span class="lux-goldname">Lleshi</span></span>
+      </h1>
+      <p class="hero-tagline" data-i18n="hero.tagline">L'art du gâteau sur mesure</p>
       <p class="hero-sub" data-i18n="hero.sub">Layer cakes sur mesure, façonnés avec amour à Luxembourg</p>
       <div class="hero-ctas">
-        <a href="#configurateur" class="btn btn-gold" data-i18n="hero.cta1">Composer mon gâteau</a>
+        <a href="#configurateur" class="btn btn-gold lux-halo" data-magnetic data-i18n="hero.cta1">Composer mon gâteau</a>
         <a href="galerie.html" class="btn btn-ghost" data-i18n="hero.cta2">Voir les créations</a>
       </div>
       <div class="hero-badges">
@@ -63,15 +85,61 @@
         <span data-i18n="hero.badge3">💬 Commande via WhatsApp</span>
       </div>
     </div>
-    <a href="#process" class="scroll-hint" aria-label="Scroll">
+    <a href="#intro" class="scroll-hint" aria-label="Scroll">
       <span></span>
     </a>
   </header>
 
+  <div class="lux-marquee" aria-hidden="true">
+    <div class="lux-marquee-track">
+      <span data-i18n="occ.mariage">Mariage</span>
+      <span data-i18n="occ.anniversaire">Anniversaire</span>
+      <span data-i18n="occ.fiancailles">Fiançailles</span>
+      <span data-i18n="occ.bapteme">Baptême</span>
+      <span data-i18n="cat.custom">Sur mesure</span>
+      <span>Layer cakes</span>
+      <span>Luxembourg</span>
+    </div>
+  </div>
+
   <main>
-    <section class="section section-alt" id="process">
-      <div class="section-head reveal">
-        <p class="section-kicker" data-i18n="process.kicker">Savoir-faire</p>
+    <section class="lux-intro" id="intro">
+      <h2 class="lux-bigline" data-words data-accent>Des gâteaux qui racontent votre histoire.</h2>
+      <p class="lux-sub" data-lux="blur" data-i18n="intro.sub">Chaque création naît d'une émotion, d'une occasion, d'un souvenir — et prend vie dans notre atelier à Luxembourg.</p>
+      <div class="lux-duo">
+        <figure class="lux-parallax-fast" data-lux="clip"><img src="images/gallery-thumbs/photo-02.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="lux-parallax-slow" data-lux="clip"><img src="images/gallery-thumbs/photo-05.jpg" alt="" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="lux-showcase" id="creations">
+      <div class="section-head reveal" data-lux="rise">
+        <p class="section-kicker lux-kicker" data-i18n="gallery.kicker">Galerie</p>
+        <h2 data-i18n="gallery.title">Mes créations</h2>
+        <p class="section-desc" data-i18n="gallery.desc">Chaque gâteau est unique. Touchez une photo pour la découvrir, puis composez le vôtre.</p>
+      </div>
+      <div class="lux-rail" id="lux-rail" aria-label="Créations"></div>
+    </section>
+
+    <section class="lux-cats">
+      <div class="section-head reveal" data-lux="rise">
+        <p class="section-kicker lux-kicker" data-i18n="cat.kicker">Nos occasions</p>
+        <h2 data-i18n="cat.title">Chaque fête mérite son gâteau</h2>
+        <p class="section-desc" data-i18n="cat.desc">Mariage, anniversaire, fiançailles, baptême — ou une idée qui n'existe nulle part ailleurs.</p>
+      </div>
+      <div class="lux-cat-grid">
+        <a class="lux-cat" href="#configurateur" data-lux="depth" style="--cat-tint: rgba(233,200,200,.45)"><span class="lux-cat-ico">💍</span><span class="lux-cat-name" data-i18n="occ.mariage">Mariage</span><span class="lux-cat-line"></span></a>
+        <a class="lux-cat" href="#configurateur" data-lux="depth" style="--cat-tint: rgba(243,230,200,.6)"><span class="lux-cat-ico">🎂</span><span class="lux-cat-name" data-i18n="occ.anniversaire">Anniversaire</span><span class="lux-cat-line"></span></a>
+        <a class="lux-cat" href="#configurateur" data-lux="depth" style="--cat-tint: rgba(255,246,221,.65)"><span class="lux-cat-ico">🥂</span><span class="lux-cat-name" data-i18n="occ.fiancailles">Fiançailles</span><span class="lux-cat-line"></span></a>
+        <a class="lux-cat" href="#configurateur" data-lux="depth" style="--cat-tint: rgba(214,228,222,.5)"><span class="lux-cat-ico">🕊️</span><span class="lux-cat-name" data-i18n="occ.bapteme">Baptême</span><span class="lux-cat-line"></span></a>
+        <a class="lux-cat" href="#configurateur" data-lux="depth" style="--cat-tint: rgba(243,230,200,.5)"><span class="lux-cat-ico">✨</span><span class="lux-cat-name" data-i18n="occ.autre">Autre</span><span class="lux-cat-line"></span></a>
+        <a class="lux-cat" href="#configurateur" data-lux="depth" style="--cat-tint: rgba(233,200,200,.35)"><span class="lux-cat-ico">✏️</span><span class="lux-cat-name" data-i18n="cat.custom">Sur mesure</span><span class="lux-cat-line"></span></a>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="section-head reveal" data-lux="rise">
+        <p class="section-kicker lux-kicker" data-i18n="process.kicker">Savoir-faire</p>
         <h2 data-i18n="process.title">Comment naît votre gâteau</h2>
       </div>
       <div class="cake-stage reveal" aria-hidden="true">
@@ -83,28 +151,28 @@
           <div class="cake-topper">♥</div>
         </div>
       </div>
-      <ol class="steps">
-        <li class="step reveal">
-          <span class="step-num">01</span>
-          <h3 data-i18n="process.s1t">Votre idée</h3>
-          <p data-i18n="process.s1d">Vous choisissez un modèle, un thème, des couleurs — ou vous m'envoyez une photo d'inspiration.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">02</span>
-          <h3 data-i18n="process.s2t">Les saveurs</h3>
-          <p data-i18n="process.s2d">Génoise moelleuse et garnitures choisies couche par couche : vanille, chocolat, fraise, caramel, Kinder Bueno, pistache…</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">03</span>
-          <h3 data-i18n="process.s3t">L'assemblage</h3>
-          <p data-i18n="process.s3d">Chaque étage est monté, garni puis nappé d'un glaçage lisse pour un rendu parfait.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">04</span>
-          <h3 data-i18n="process.s4t">La décoration</h3>
-          <p data-i18n="process.s4d">Fruits frais, chocolat, fleurs, messages personnalisés : la touche finale qui fait sensation.</p>
-        </li>
-      </ol>
+      <div class="lux-process-steps">
+        <div class="lux-step" data-lux="rise">
+          <span class="lux-step-num">01</span>
+          <div><h3 data-i18n="process.s1t">Votre idée</h3>
+          <p data-i18n="process.s1d">Vous choisissez un modèle, un thème, des couleurs — ou vous m'envoyez une photo d'inspiration.</p></div>
+        </div>
+        <div class="lux-step" data-lux="rise">
+          <span class="lux-step-num">02</span>
+          <div><h3 data-i18n="process.s2t">Les saveurs</h3>
+          <p data-i18n="process.s2d">Génoise moelleuse et garnitures choisies couche par couche : vanille, chocolat, fraise, caramel, Kinder Bueno, pistache…</p></div>
+        </div>
+        <div class="lux-step" data-lux="rise">
+          <span class="lux-step-num">03</span>
+          <div><h3 data-i18n="process.s3t">L'assemblage</h3>
+          <p data-i18n="process.s3d">Chaque étage est monté, garni puis nappé d'un glaçage lisse pour un rendu parfait.</p></div>
+        </div>
+        <div class="lux-step" data-lux="rise">
+          <span class="lux-step-num">04</span>
+          <div><h3 data-i18n="process.s4t">La décoration</h3>
+          <p data-i18n="process.s4d">Fruits frais, chocolat, fleurs, messages personnalisés : la touche finale qui fait sensation.</p></div>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="tarifs">
@@ -195,6 +263,53 @@
           </div>
         </div>
         <p class="pay-note" data-i18n="pay.note">Le solde est réglé au retrait ou à la livraison.</p>
+      </div>
+    </section>
+
+
+
+    <section class="lux-cinema" id="atelier">
+      <div class="section-head" data-lux="rise">
+        <p class="section-kicker" data-i18n="cin.kicker">L'atelier</p>
+        <h2 data-i18n="cin.title">Un savoir-faire qui se regarde</h2>
+      </div>
+      <div class="lux-cinema-frame">
+        <div class="lux-cinema-sticky">
+          <div class="lux-cinema-img" data-tilt="4">
+            <img src="images/og-cover-v2.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <p class="lux-cinema-caption" data-i18n="cin.caption">Chaque détail est travaillé à la main.</p>
+        </div>
+        <div class="lux-cinema-glow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="lux-why" id="pourquoi">
+      <div class="section-head" data-lux="rise">
+        <p class="section-kicker lux-kicker" data-i18n="why.kicker">Pourquoi Fabiola Cakes</p>
+        <h2 data-i18n="why.title">Le luxe du fait main</h2>
+      </div>
+      <div class="lux-why-grid">
+        <div>
+          <div class="lux-why-item" data-lux="rise">
+            <span class="lux-why-num">I.</span>
+            <div><h3 data-i18n="why.1t">Sur mesure, vraiment</h3>
+            <p data-i18n="why.1d">Aucun modèle imposé : votre gâteau est dessiné pour votre occasion, vos couleurs et votre histoire.</p></div>
+          </div>
+          <div class="lux-why-item" data-lux="rise">
+            <span class="lux-why-num">II.</span>
+            <div><h3 data-i18n="why.2t">Fait main à Luxembourg</h3>
+            <p data-i18n="why.2d">Chaque layer cake est préparé, monté et décoré à la main, avec des ingrédients choisis.</p></div>
+          </div>
+          <div class="lux-why-item" data-lux="rise">
+            <span class="lux-why-num">III.</span>
+            <div><h3 data-i18n="why.3t">Commande en 1 minute</h3>
+            <p data-i18n="why.3d">Composez votre gâteau en ligne et recevez une réponse rapide sur WhatsApp.</p></div>
+          </div>
+        </div>
+        <figure class="lux-why-photo" data-lux="clip">
+          <img src="images/gallery-thumbs/photo-01.jpg" alt="" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 
@@ -290,6 +405,19 @@
       </div>
     </section>
 
+
+
+    <section class="lux-finale">
+      <p class="lux-finale-orn" aria-hidden="true">✦ ✦ ✦</p>
+      <p class="lux-kicker" style="color: var(--gold-2)" data-i18n="ctaf.kicker">Votre tour</p>
+      <h2 data-words data-accent>Créons ensemble votre prochain gâteau.</h2>
+      <p data-lux="rise" data-i18n="ctaf.sub">Décrivez votre idée en quelques touches — Fabiola s'occupe du reste.</p>
+      <div class="hero-ctas">
+        <a href="#configurateur" class="btn btn-gold lux-halo" data-magnetic data-i18n="hero.cta1">Composer mon gâteau</a>
+        <a href="https://wa.me/352691625058" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="cform.send">Envoyer sur WhatsApp</a>
+      </div>
+    </section>
+
     <section class="section section-alt" id="contact">
       <div class="section-head reveal">
         <p class="section-kicker" data-i18n="contact.kicker">Contact</p>
@@ -336,22 +464,16 @@
         </div>
       </div>
     </section>
-  </main>
+</main>
 
   <footer class="footer">
     <p>© <span id="year"></span> Fabiola Lleshi — <span data-i18n="footer.tag">Préparation de gâteaux · Luxembourg</span></p>
-  </footer>
 
-  <div class="lightbox" id="lightbox" hidden>
-    <button class="lb-close" id="lb-close" aria-label="Fermer">✕</button>
-    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Précédent">‹</button>
-    <figure class="lb-figure"><img id="lb-img" alt=""></figure>
-    <button class="lb-nav lb-next" id="lb-next" aria-label="Suivant">›</button>
-  </div>
 
   <script src="js/data.js?v=4"></script>
   <script src="js/i18n.js?v=4"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/app.js?v=4"></script>
+  <script src="js/motion.js?v=1" defer></script>
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
